@@ -1,0 +1,17 @@
+# Unredacted evidence and local config (contain tenant domain / IDs)
+evidence/raw/
+config/*.local.*
+*.local.md
+CLAUDE.md
+# Secrets: never commit
+*.pfx
+*.pem
+*.key
+*.cer
+.env
+*.env
+secrets*
+# Exports and logs
+*.log
+*.csv.tmp
+.DS_Store
