@@ -1,0 +1,14 @@
+EmployeeId,GivenName,Surname,DisplayName,UpnPrefix,JobTitle,Department,EmployeeHireDate,EmployeeLeaveDateTime,UsageLocation
+T1001,Graham,Whitlock,Graham Whitlock,graham.whitlock,Chief Information Security Officer,Security,2021-03-01,,US
+T1002,Simone,Achebe,Simone Achebe,simone.achebe,Compliance Officer,Compliance,2022-01-10,,US
+T1003,Helen,Marchetti,Helen Marchetti,helen.marchetti,Chief Financial Officer,Finance,2020-06-15,,US
+T1004,Rafael,Montoya,Rafael Montoya,rafael.montoya,Fraud Operations Manager,Fraud Operations,2021-09-07,,US
+T1005,Leah,Kowalczyk,Leah Kowalczyk,leah.kowalczyk,Fraud Analyst,Fraud Operations,2023-02-13,,US
+T1006,Darnell,Hughes,Darnell Hughes,darnell.hughes,Fraud Analyst,Fraud Operations,2024-05-20,,US
+T1007,Megan,Stroud,Megan Stroud,megan.stroud,Customer Experience Manager,Customer Support,2022-08-01,,US
+T1008,Jamal,Pryor,Jamal Pryor,jamal.pryor,Customer Support Specialist,Customer Support,2025-01-06,,US
+T1009,Hiroshi,Tanaka,Hiroshi Tanaka,hiroshi.tanaka,IT Service Desk Lead,IT,2021-11-01,,US
+T1010,Bianca,Ferreira,Bianca Ferreira,bianca.ferreira,IT Support Technician,IT,2024-09-03,,US
+T1011,Kwame,Asante,Kwame Asante,kwame.asante,DevOps Engineering Lead,Engineering,2022-04-18,,US
+T1012,Erin,Gallagher,Erin Gallagher,erin.gallagher,Software Engineer,Engineering,2023-10-02,,US
+T1013,Trevor,Banks,Trevor Banks,trevor.banks,DevOps Engineer,Engineering,2022-02-14,2026-11-30,US
