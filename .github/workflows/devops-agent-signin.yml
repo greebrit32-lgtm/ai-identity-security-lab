@@ -1,0 +1,39 @@
+# DevOps Agent sign-in test (federated credential, no client secret)
+#
+# Proves the Dec 20 fix: the DevOps Agent signs in to Microsoft Entra ID with a
+# short-lived GitHub OIDC token instead of a stored client secret.
+#   - Run from main      -> sign-in succeeds (the federated credential trusts only this repo + main)
+#   - Run from any other branch -> sign-in fails (threat D2 blocked)
+#
+# The client ID and tenant ID come from repository secrets, so they are masked in logs
+# and never stored in this repo. No token is ever printed.
+
+name: DevOps Agent sign-in test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # lets the job request a GitHub OIDC token
+  contents: read
+
+jobs:
+  sign-in:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show the subject GitHub presents (claim only, token never printed)
+        run: |
+          TOKEN=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=api://AzureADTokenExchange" | jq -r .value)
+          echo "::add-mask::$TOKEN"
+          echo "$TOKEN" | python3 -c "import sys,json,base64; p=sys.stdin.read().strip().split('.')[1]; p+='='*(-len(p)%4); c=json.loads(base64.urlsafe_b64decode(p)); print('subject:', c['sub']); print('issuer: ', c['iss'])"
+
+      - name: Sign in as the DevOps Agent (federated credential)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+
+      - name: Confirm who signed in
+        run: echo "Signed in as a $(az account show --query user.type -o tsv)"
